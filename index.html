@@ -1,5 +1,5 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -8,166 +8,658 @@
 
 <title>My Mother's Pre-Internet Story</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+<!-- Everything stays in one HTML file. No external CSS needed. -->
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  .story {
+    text-align: center;
+    max-width: 860px;
+    padding: 0 18px;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .mono {
+    font-family: Courier, "Courier New", monospace;
+  }
+
+  h2 {
+    scroll-margin-top: 45px;
+  }
+
+  /* Opening chapter links */
+
+  .top-index {
+    margin: 32px auto 48px;
+    font-family: Courier, "Courier New", monospace;
+    font-size: 14px;
+    color: #777;
+    letter-spacing: 0.5px;
+  }
+
+  .top-index a {
+    color: #555;
+    text-decoration: none;
+    padding: 4px 5px;
+  }
+
+  .top-index a:hover,
+  .top-index a:focus-visible {
+    color: #111;
+    text-decoration: underline;
+  }
+
+  /* ASCII illustrations */
+
+  pre.illustration {
+    width: max-content;
+    max-width: 100%;
+    margin: 32px auto 40px;
+    padding: 8px 0;
+    text-align: left;
+    line-height: 1.3;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  pre.reaction {
+    width: max-content;
+    max-width: 100%;
+    margin: 18px auto 24px;
+    text-align: left;
+    line-height: 1.25;
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* Small ASCII chapter dividers */
+
+  pre.chapter-divider {
+    text-align: center;
+    color: #888;
+    font-family: Courier, "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1;
+    margin: 85px auto 45px;
+  }
+
+  pre.chapter-divider.first {
+    margin-top: 95px;
+  }
+
+  /* Opening cloud drawing */
+
+  .cloud-drawing {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    margin: 24px auto;
+  }
+
+  .cloud-drawing p {
+    margin: 8px auto;
+  }
+
+  img.story-image {
+    max-width: 100%;
+    height: auto;
+    margin: 16px auto;
+  }
+
+  audio {
+    max-width: 100%;
+    margin: 16px auto;
+  }
+
+  .punchline {
+    margin: 24px auto 42px;
+    font-family: Courier, "Courier New", monospace;
+  }
+
+  /* Ending gradient */
+
+  .ending-space {
+    height: 100px;
+  }
+
+  .ending-gradient {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    box-sizing: border-box;
+    padding: 80px 18px;
+
+    background: linear-gradient(
+      to bottom,
+      white 0%,
+      #ffcccc 35%,
+      #d9ffd9 65%,
+      #d9e0ff 100%
+    );
+  }
+
+  .ending-content {
+    max-width: 860px;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .ending-final {
+    margin: 45px auto 24px;
+    max-width: 650px;
+    line-height: 1.7;
+  }
+
+  /* Typewriter cursor */
+
+  .typing-cursor {
+    color: #888;
+    font-size: 0.75em;
+    animation: cursor-blink 0.6s step-end infinite;
+  }
+
+  @keyframes cursor-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* DESKTOP ASCII CHAPTER NAVIGATION */
+
+  .chapter-nav {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    z-index: 100;
+    font-family: Courier, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: left;
+
+    color: #777;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+  }
+
+  .chapter-nav.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .chapter-nav pre {
+    margin: 0 0 8px;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1.3;
+    color: #888;
+  }
+
+  .chapter-nav a {
+    display: block;
+    width: max-content;
+    padding: 5px 2px;
+    color: #888;
+    text-decoration: none;
+    white-space: pre;
+  }
+
+  .chapter-nav a:hover,
+  .chapter-nav a:focus-visible {
+    color: #111;
+    text-decoration: underline;
+  }
+
+  .chapter-nav a.is-current {
+    color: #222;
+    font-weight: bold;
+  }
+
+  .chapter-nav .nav-bottom {
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+
+  .chapter-nav .top-link {
+    margin-top: 3px;
+    color: #777;
+  }
+
+  /* MOBILE / NARROW WINDOW NAVIGATION */
+
+  .mobile-nav {
+    display: none;
+
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+
+    z-index: 200;
+    font-family: Courier, "Courier New", monospace;
+    font-size: 13px;
+  }
+
+  .mobile-toggle {
+    background: #fff;
+    border: 1px solid #777;
+    border-radius: 0;
+    color: #333;
+
+    padding: 10px 12px;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .mobile-toggle:hover,
+  .mobile-toggle:focus-visible {
+    background: #f4f4f4;
+  }
+
+  .mobile-menu {
+    display: none;
+
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 9px);
+
+    min-width: 165px;
+    box-sizing: border-box;
+    padding: 12px;
+
+    border: 1px solid #888;
+    background: #fff;
+    color: #555;
+    text-align: left;
+  }
+
+  .mobile-nav.open .mobile-menu {
+    display: block;
+  }
+
+  .mobile-menu pre {
+    margin: 0 0 8px;
+    font-family: inherit;
+    font-size: 12px;
+    color: #777;
+  }
+
+  .mobile-menu a {
+    display: block;
+    color: #777;
+    text-decoration: none;
+    padding: 7px 2px;
+    white-space: nowrap;
+  }
+
+  .mobile-menu a.is-current {
+    color: #111;
+    font-weight: bold;
+  }
+
+  .mobile-menu a:hover,
+  .mobile-menu a:focus-visible {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1100px) {
+    .chapter-nav {
+      display: none;
+    }
+
+    .mobile-nav.visible {
+      display: block;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .story {
+      padding: 0 16px;
+    }
+
+    .top-index {
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+
+    pre.chapter-divider {
+      margin-top: 70px;
+      margin-bottom: 35px;
+    }
+
+    pre.chapter-divider.first {
+      margin-top: 85px;
+    }
+
+    .ending-gradient {
+      padding: 65px 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .typing-cursor {
+      animation: none;
+    }
+
+    .chapter-nav {
+      transition: none;
+    }
+  }
+</style>
+
 </head>
 
 
 <body>
-<div style="text-align:center; margin-left:13%; margin-right:13%;">
-<h1>A Pre-Internet Guide, According to My Mother</h1>
 
-<br><br>
+<!--
+  DESKTOP NAV:
+  The > marker moves automatically to the current chapter.
+-->
 
-<p>
-<a href="#guide1">Guide 1</a> |
-<a href="#guide2">Guide 2</a> |
-<a href="#guide3">Guide 3</a> |
-<a href="#guide4">Guide 4</a>
+<nav
+  id="chapter-nav"
+  class="chapter-nav"
+  aria-label="Chapter navigation"
+>
+<pre aria-hidden="true">+--------+
+| GUIDES |
++--------+</pre>
+
+<a href="#guide1" data-chapter="guide1"
+   title="Guide 1: Color TV"
+   aria-label="Go to Guide 1: Color TV"><span class="marker"> </span> 01</a>
+
+<a href="#guide2" data-chapter="guide2"
+   title="Guide 2: TV Drama"
+   aria-label="Go to Guide 2: TV Drama"><span class="marker"> </span> 02</a>
+
+<a href="#guide3" data-chapter="guide3"
+   title="Guide 3: Olympics"
+   aria-label="Go to Guide 3: Olympics"><span class="marker"> </span> 03</a>
+
+<a href="#guide4" data-chapter="guide4"
+   title="Guide 4: Phone Call"
+   aria-label="Go to Guide 4: Phone Call"><span class="marker"> </span> 04</a>
+
+<pre class="nav-bottom" aria-hidden="true">+--------+</pre>
+
+<a class="top-link" href="#top">^ TOP</a>
+</nav>
+
+
+<!-- MOBILE NAV -->
+
+<div id="mobile-nav" class="mobile-nav">
+
+  <button
+    id="mobile-toggle"
+    class="mobile-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+  >[+] GUIDES</button>
+
+  <nav
+    id="mobile-menu"
+    class="mobile-menu"
+    aria-label="Mobile chapter navigation"
+  >
+<pre aria-hidden="true">+------------------+
+|     GUIDES       |
++------------------+</pre>
+
+    <a href="#guide1" data-chapter="guide1">01 COLOR TV</a>
+    <a href="#guide2" data-chapter="guide2">02 TV DRAMA</a>
+    <a href="#guide3" data-chapter="guide3">03 OLYMPICS</a>
+    <a href="#guide4" data-chapter="guide4">04 PHONE CALL</a>
+    <a href="#top">^ BACK TO TOP</a>
+
+  </nav>
+</div>
+
+
+
+<!-- MAIN STORY -->
+
+<main class="story">
+
+<h1 id="top">A Pre-Internet Guide, According to My Mother</h1>
+
+
+<!-- OPENING INDEX -->
+
+<nav class="top-index" aria-label="Opening guide index">
+  [
+  <a href="#guide1" title="Color TV">01</a> |
+  <a href="#guide2" title="TV Drama">02</a> |
+  <a href="#guide3" title="Olympics">03</a> |
+  <a href="#guide4" title="Phone Call">04</a>
+  ]
+</nav>
+
+
+
+<!-- INTRODUCTION -->
+
+<p class="mono">
+My mother grew up in Xujia Village, a South Lake kid through and through.
 </p>
 
-<br><br>
-<br><br>
 
+<div class="cloud-drawing">
 
-<p style="font-family:courier;">My mother grew up in Xujia Village, a South Lake kid through and through.</p>
 <p>╭◜◝ ͡ ◜ ͡ ͡ ◜◝ ͡ ◜◝ ͡ ◜◜ ͡ ͡ ◜ ͡ ͡ ◝ ͡ ◜  ͡ ◝ ͡◜╮</p>
-<p >(South Lake to my hometown Jiaxing is like)</p>
+
+<p>(South Lake to my hometown Jiaxing is like)</p>
+
 <p>╰◟◞ ͜◟◞ ͜◟╭◜◝ ͡ ◜◝ ͡ ◝ ͡◜◝ ͡ ◝ ͡  ͡◜◝ ͡ ◝╮</p>
-<p >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...Boston Harbor to Boston?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;）</p>
+
+<p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...Boston Harbor to Boston?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;）
+</p>
+
 <p>　　   ╰◟◞ ͜ ◟◞ ͜ ◟◞◟◞ ͜ ◟◞ ͜ ◟◞◟◞ ͜  ╯</p>
-<pre>
-      ︿__︿ ᐝ
+
+</div>
+
+
+<pre class="reaction">      ︿__︿ ᐝ
      ( 0 ^ 0)
-     /　　 Ｏ
-     しーＪ
+    /　　 Ｏ
+    しーＪ
 </pre>
 
 
-<p style="font-family:courier;">She was born in the 1970s.</p>
-<p style="font-family:courier;">Her childhood photos are <strong>black and white</strong>.</p>
-<p style="font-family:courier;">They cannot show the rich green water of South Lake,</p>
-<p style="font-family:courier;">or the cool summer-night breeze people competed to catch from the best spots on the bridge.</p>
-<p></p>
-<p style="font-family:courier;">This is the world she grew up in.</p>
+<p class="mono">She was born in the 1970s.</p>
 
-<br><br>
-<br><br>
-<br><br>
-<br><br>
-<br><br>
+<p class="mono">
+Her childhood photos are <strong>black and white</strong>.
+</p>
+
+<p class="mono">
+They cannot show the rich green water of South Lake,
+</p>
+
+<p class="mono">
+or the cool summer-night breeze people competed to catch from the best spots on the bridge.
+</p>
+
+<p class="mono">
+This is the world she grew up in.
+</p>
+
+
+
+<!-- DIVIDER: INTRODUCTION TO GUIDE 1 -->
+
+<pre class="chapter-divider first" aria-hidden="true">. . . * . . .</pre>
+
+
+
+<!-- GUIDE 1 -->
 
 <h2 id="guide1">Guide 1: How to Get a Color TV in the 1980s?</h2>
 
-<p style="font-family:courier;">Step 1: Save money.</p>
-<p style="font-family:courier;"><strong>A lot of money.</strong></p>
 
-<p style="font-family:courier;">
+<p class="mono">Step 1: Save money.</p>
+
+<p class="mono"><strong>A lot of money.</strong></p>
+
+
+<p class="mono">
 After completing his military service and returning to Jiaxing,
 my grandfather worked for the Jiaxing Electric Power Bureau.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 His monthly salary: a little over 50 yuan.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 The price of a color TV: more than 1,000 yuan.
 </p>
 
-<pre>
-        50+ yuan / month
 
-              ↓
-              ↓
-              ↓
+<!-- Saving money -->
+
+<pre class="illustration">        50+ yuan / month
+
+             ↓
+             ↓
+             ↓
         save... save...
-              ↓
-              ↓
-              ↓
+             ↓
+             ↓
+             ↓
 
         1000+ yuan
 </pre>
 
+
 <p>Enough money?</p>
 
-<pre>
-      ︿__︿ ᐝ
+
+<pre class="reaction">      ︿__︿ ᐝ
      ( - ^ -)
-     /　　 Ｏ
-     しーＪ
- </pre>
+    /　　 Ｏ
+    しーＪ
+</pre>
+
 
 <p><strong>Not quite.</strong></p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Back then, having enough money did not mean you could simply
 walk into a store and choose a color television.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 My grandfather first needed a special color-TV purchase coupon
 from his work unit.
 </p>
 
-<pre>
-      __________________
+
+<!-- Color TV coupon -->
+
+<pre class="illustration">      __________________
      |                  |
      |   COLOR TV       |
      |     COUPON       |
      |__________________|
 
-              ✓
+             ✓
 </pre>
+
 
 <p>Got the coupon?</p>
 
-<pre>
-      ︿__︿ ᐝ
+
+<pre class="reaction">      ︿__︿ ᐝ
      (¬ ^ ¬)
-     /　　 Ｏ
-     しーＪ
+    /　　 Ｏ
+    しーＪ
 </pre>
+
 
 <p><strong>Still not quite.</strong></p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 He still had to ask around and use personal connections
 before he could finally buy one.
 </p>
 
-<p style="font-family:courier;">And then...</p>
 
-<pre>
-                  _____________
+<p class="mono">And then...</p>
+
+
+<!-- TV arrives -->
+
+<pre class="illustration">                  _____________
           ♪      |             |
       ᕕ( ᐛ )ᕗ   |   COLOR TV  |
                  |_____________|
                     |       |
 </pre>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 <span style="color:red;">The television</span>
 <span style="color:green;"> finally came home </span>
 <span style="color:blue;">to Xujia Village.</span>
 </p>
-      
-<p style="font-family:courier;">
+
+
+<p class="mono">
 It was probably a
 <span style="color:red;">Toshiba</span>
 or a
 <span style="color:blue;">Hitachi</span>.
 </p>
-      
-<p style="font-family:courier;">
- It was a fourteen-inch
+
+
+<p class="mono">
+It was a fourteen-inch
 <span style="color:red;">c</span><span style="color:green;">o</span><span style="color:blue;">l</span><span style="color:red;">o</span><span style="color:green;">r</span>
 <span style="color:blue;">television</span>.
 </p>
 
-<img src="tv.png"
-     alt="An old color television"
-     width="180">
 
-<p style="font-family:courier;">
+<img
+  class="story-image"
+  src="tv.png"
+  alt="An old color television"
+  width="180"
+>
+
+
+<p class="mono">
 Today, fourteen inches sounds tiny.
 <br>
 Back then, <span style="color:red;">it</span>
@@ -176,38 +668,52 @@ Back then, <span style="color:red;">it</span>
 </p>
 
 
-<br><br>
+
+<!-- DIVIDER: GUIDE 1 TO GUIDE 2 -->
+
+<pre class="chapter-divider" aria-hidden="true">--- * ---</pre>
+
+
+
+<!-- GUIDE 2 -->
 
 <h2 id="guide2">Guide 2: How to Follow a TV Drama?</h2>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 First, find the house with the color television.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 In Xujia Village, that happened to be my mother's house.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Then wait for <em>Huo Yuanjia</em>.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 The Hong Kong drama was extremely popular at the time.
 When it was on, neighbors came over.
 My mother's classmates came too.
 </p>
 
-<p style="font-family:courier;">Step 1: Arrive early.</p>
 
-<p style="font-family:courier;">Step 2: Find a seat.</p>
+<p class="mono">Step 1: Arrive early.</p>
 
-<p style="font-family:courier;">Step 3: If there is no seat...</p>
+<p class="mono">Step 2: Find a seat.</p>
 
-<p style="font-family:courier;"><strong>Stand.</strong></p>
+<p class="mono">Step 3: If there is no seat...</p>
 
-<pre>
-                 ___________
+<p class="mono"><strong>Stand.</strong></p>
+
+
+<!-- TV audience -->
+
+<pre class="illustration">                 ___________
                 |           |
                 |    TV     |
                 |___________|
@@ -218,89 +724,113 @@ My mother's classmates came too.
             |     |     |
 </pre>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Every place to sit in the living room would be taken.
 People who arrived later stood in the back.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Sometimes there were layer after layer of heads
 between you and the fourteen-inch screen.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 You watched anyway.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 The next day at school, my mother and her classmates
 would talk about what happened in the episode.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Then they waited for the next one.
 </p>
 
-<p style="font-family:courier;">No streaming.</p>
-<p style="font-family:courier;">No pause button.</p>
-<p style="font-family:courier;">No "watch later."</p>
 
-<p style="font-family:courier;">
+<p class="mono">No streaming.</p>
+<p class="mono">No pause button.</p>
+<p class="mono">No "watch later."</p>
+
+
+<p class="mono">
 If the show aired at 8:00...
 </p>
 
+
 <p><strong>You had better be there at 8:00.</strong></p>
 
-<pre>
-      ︿__︿ ᐝ
+
+<pre class="reaction">      ︿__︿ ᐝ
      ( ◉ ^ ◉)
-     /　　 Ｏ
-     しーＪ
+    /　　 Ｏ
+    しーＪ
 </pre>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 If you missed an episode...
 </p>
 
+
 <p><strong>You missed it.</strong></p>
-<pre>
-      ︿__︿ ᐝ
+
+
+<pre class="reaction">      ︿__︿ ᐝ
      ( x ^ x)
-     /　　 Ｏ
-     しーＪ
+    /　　 Ｏ
+    しーＪ
 </pre>
 
-<br><br>
+
+
+<!-- DIVIDER: GUIDE 2 TO GUIDE 3 -->
+
+<pre class="chapter-divider" aria-hidden="true">. . . * . . .</pre>
+
+
+
+<!-- GUIDE 3 -->
 
 <h2 id="guide3">Guide 3: How to Watch the Olympics with the Whole Neighborhood?</h2>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 The first summer after the family bought the television
 was the summer of the 1984 Los Angeles Olympics.
 </p>
 
-<p style="font-family:courier;">
-People came again.
-</p>
 
-<p style="font-family:courier;">
+<p class="mono">People came again.</p>
+
+
+<p class="mono">
 This time, they came to watch the Chinese women's volleyball team.
 </p>
 
-<p style="font-family:courier;">More people came.</p>
 
-<p style="font-family:courier;">And more people came.</p>
+<p class="mono">More people came.</p>
 
-<p style="font-family:courier;">The living room was full.</p>
+<p class="mono">And more people came.</p>
 
-<p style="font-family:courier;"><strong>Solution:</strong></p>
+<p class="mono">The living room was full.</p>
 
-<p style="font-family:courier;">
+<p class="mono"><strong>Solution:</strong></p>
+
+
+<p class="mono">
 Carry the television outside.
 </p>
 
-<pre>
-                ___________
+
+<!-- Olympics audience -->
+
+<pre class="illustration">                ___________
                |           |
                |    TV     |
                |___________|
@@ -314,181 +844,227 @@ Carry the television outside.
            standing...
 </pre>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 The fourteen-inch TV was placed at the front of the courtyard.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 One row of people sat down.
 Then another row formed behind them.
 Then another.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Some people brought stools.
 Others stood at the back.
 Everyone faced the same direction.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 The audience kept getting bigger.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="punchline">
 <strong>The television did not.</strong>
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 They remember Lang Ping.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 They remember the ball going back and forth across the screen.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 China won a point.
 </p>
 
-<pre>
-        ＼(≧▽≦)／   ＼(≧▽≦)／
+
+<pre class="reaction">        ＼(≧▽≦)／   ＼(≧▽≦)／
              YES!!!
 </pre>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 China lost a point.
 </p>
 
-<pre>
-          (⊙_⊙;)    (⊙_⊙;)
+
+<pre class="reaction">          (⊙_⊙;)    (⊙_⊙;)
 </pre>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 As the match went on, fewer and fewer people could sit still.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Then China won.
 </p>
 
+
 <audio controls>
-      <source src="crowd-cheer.mp3" type="audio/mpeg">
+  <source src="crowd-cheer.mp3" type="audio/mpeg">
 </audio>
 
-<pre>
-     ＼(≧▽≦)／  ＼(≧▽≦)／  ＼(≧▽≦)／
 
-        CLAP   CHEER   SHOUT
+<pre class="reaction">     ＼(≧▽≦)／  ＼(≧▽≦)／  ＼(≧▽≦)／
+
+         CLAP   CHEER   SHOUT
 
      ヽ(°〇°)ﾉ   ヽ(°〇°)ﾉ   ヽ(°〇°)ﾉ
 </pre>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 The whole courtyard erupted.
 People clapped, shouted, and jumped to their feet.
 All their voices filled the courtyard at once.
 </p>
 
 
-<br><br>
+
+<!-- DIVIDER: GUIDE 3 TO GUIDE 4 -->
+
+<pre class="chapter-divider" aria-hidden="true">--- * ---</pre>
+
+
+
+<!-- GUIDE 4 -->
 
 <h2 id="guide4">Guide 4: How to Make a Phone Call When You Are Outside?</h2>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Years later, my mother started carrying a pager when she went out.
 </p>
 
-<img src="pager.png"
-     alt="A pager"
-     width="150">
 
-<p style="font-family:courier;">
+<img
+  class="story-image"
+  src="pager.png"
+  alt="A pager"
+  width="150"
+>
+
+
+<p class="mono">
 Someone wants to talk to you?
 </p>
 
-<pre>
-          __________
+
+<!-- Pager -->
+
+<pre class="illustration">          __________
          |          |
          |  BEEP!   |
          | BEEP!!   |
          |__________|
 </pre>
 
+
 <audio controls>
-      <source src="pager-beep.mp3" type="audio/mpeg">
+  <source src="pager-beep.mp3" type="audio/mpeg">
 </audio>
 
-<p style="font-family:courier;">
-Great.
-</p>
 
-<p style="font-family:courier;">
+<p class="mono">Great.</p>
+
+
+<p class="mono">
 Now you know that someone wants to talk to you.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Can you talk to them?
 </p>
 
-<p style="font-family:courier;"><strong>No.</strong></p>
 
-<p style="font-family:courier;">
+<p class="mono"><strong>No.</strong></p>
+
+
+<p class="mono">
 First, find a telephone.
 </p>
 
-<pre>
-        [ PAGER ]
-            |
-            |
-            v
+
+<!-- Pager to public phone -->
+
+<pre class="illustration">        [ PAGER ]
+           |
+           |
+           v
 
       walk... walk...
 
-            |
-            v
+           |
+           v
 
       [ PUBLIC PHONE ]
 
-            |
-            v
+           |
+           v
 
          CALL BACK
 </pre>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Maybe the telephone was at a small roadside shop.
 Maybe it was at a larger place like Zhongshan Cinema.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 At the time, shops could even make good money
 by installing public telephones.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Then came the mobile phone.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 My mother told me that my father once had a <em>dageda</em>.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Finally, a telephone you could carry with you.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 There was only one small problem.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 My mother described it as:
 </p>
 
-<p style="font-family:courier;"><strong>"Basically a brick."</strong></p>
 
-<pre>
-        __________________
+<p class="mono">
+<strong>"Basically a brick."</strong>
+</p>
+
+
+<!-- Brick-sized phone -->
+
+<pre class="illustration">        __________________
        |                  |
        |                  |
        |      PHONE       |
@@ -499,75 +1075,442 @@ My mother described it as:
        |  7  |  8  |  9  |
        |_____|_____|_____|
 
-              BRICK
+             BRICK
 </pre>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 At least this time, you did not have to search for a roadside telephone.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 You just had to carry the brick.
 </p>
 
-<p style="font-family:courier;">
+
+<p class="mono">
 Soon, phones became smaller.
 The dageda was replaced by lighter flip phones
 that could make calls and send text messages.
 </p>
 
 
-<br><br>
 
-<div style="
-width:100vw;
-margin-left:calc(50% - 50vw);
-background: linear-gradient(
-to bottom,
-white 0%,
-#ffcccc 35%,
-#d9ffd9 65%,
-#d9e0ff 100%
-);
-padding:80px 0;
-">
+<!-- ENDING TRANSITION -->
+<!-- No divider: the color itself becomes the transition. -->
 
-<h2>And Then...</h2>
+<div class="ending-space"></div>
 
-<p style="font-family:courier;">
+
+
+<!-- ENDING -->
+
+<section id="ending" class="ending-gradient">
+
+<div class="ending-content">
+
+<h2 id="ending-title">And Then...</h2>
+
+
+<p class="mono">
 My mother also had a simple point-and-shoot camera.
 Some of the photographs she took when she was young
 are still stored on an old family computer and USB drives.
 </p>
 
-<p style="font-family:courier;">The fourteen-inch television.</p>
-<p style="font-family:courier;">The pager.</p>
-<p style="font-family:courier;">The public telephone.</p>
-<p style="font-family:courier;">The brick-sized mobile phone.</p>
-<p style="font-family:courier;">The flip phone.</p>
 
-<p style="font-family:courier;">
+<p class="mono">The fourteen-inch television.</p>
+<p class="mono">The pager.</p>
+<p class="mono">The public telephone.</p>
+<p class="mono">The brick-sized mobile phone.</p>
+<p class="mono">The flip phone.</p>
+
+
+<p class="mono">
 One by one, these things passed through my mother's life.
 </p>
 
-<br>
 
-<p>
+<p class="ending-final">
 <strong>
 And still, I find it difficult to imagine that a screen so small
 once held an entire courtyard of Xujia Village.
 </strong>
 </p>
-<pre>
-       ♥･ﾟ･
-︿__︿ ᐝ
-( ๑>◡<๑)
-/　　 Ｏ
-しーＪ
+
+
+<!-- Final cat: straightened body -->
+
+<pre class="reaction" style="margin:24px auto 0;">     ♥･ﾟ･
+    ︿__︿ ᐝ
+   ( ๑&gt;◡&lt;๑)
+   / つ♡つ
+   しーＪ
 </pre>
+
 </div>
-</div>
+</section>
+
+</main>
+
+
+
+<!-- JAVASCRIPT: TYPEWRITER + CHAPTER NAVIGATION -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+
+  // ============================================
+  // 1. TYPEWRITER EFFECT FOR SECTION HEADINGS
+  // ============================================
+
+  const headings = document.querySelectorAll("h2");
+
+  if (!reducedMotion && "IntersectionObserver" in window) {
+
+    const titleData = new WeakMap();
+
+    function typeTitle(heading) {
+
+      const data = titleData.get(heading);
+
+      if (!data) return;
+
+      const { text, typedText, cursor } = data;
+
+      let index = 0;
+
+      // Slightly slower ending
+      const speed = heading.id === "ending-title" ? 80 : 60;
+
+      const typing = setInterval(function () {
+
+        index++;
+
+        typedText.textContent = text.slice(0, index);
+
+        if (index >= text.length) {
+          clearInterval(typing);
+          cursor.remove();
+        }
+
+      }, speed);
+    }
+
+
+    const titleObserver = new IntersectionObserver(
+      function (entries) {
+
+        entries.forEach(function (entry) {
+
+          if (entry.isIntersecting) {
+
+            titleObserver.unobserve(entry.target);
+
+            typeTitle(entry.target);
+
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.05,
+        rootMargin: "0px 0px -10% 0px"
+      }
+    );
+
+
+    headings.forEach(function (heading) {
+
+      const text = heading.textContent.trim();
+
+      // Preserve the complete heading for accessibility
+      heading.setAttribute("aria-label", text);
+      heading.style.position = "relative";
+
+      // Invisible original reserves space
+      const placeholder = document.createElement("span");
+
+      placeholder.textContent = text;
+      placeholder.style.visibility = "hidden";
+      placeholder.setAttribute("aria-hidden", "true");
+
+
+      // Animated text layer
+      const layer = document.createElement("span");
+
+      layer.setAttribute("aria-hidden", "true");
+
+      layer.style.position = "absolute";
+      layer.style.top = "0";
+      layer.style.left = "0";
+      layer.style.width = "100%";
+      layer.style.textAlign = "center";
+      layer.style.pointerEvents = "none";
+
+
+      const typedText = document.createElement("span");
+
+      const cursor = document.createElement("span");
+
+      cursor.textContent = "▌";
+      cursor.className = "typing-cursor";
+
+      layer.appendChild(typedText);
+      layer.appendChild(cursor);
+
+      heading.replaceChildren(placeholder, layer);
+
+      titleData.set(heading, {
+        text: text,
+        typedText: typedText,
+        cursor: cursor
+      });
+
+      titleObserver.observe(heading);
+
+    });
+
+  }
+
+
+
+  // ============================================
+  // 2. ASCII CHAPTER NAVIGATION
+  // ============================================
+
+  const guideIds = [
+    "guide1",
+    "guide2",
+    "guide3",
+    "guide4"
+  ];
+
+  const guides = guideIds.map(function (id) {
+    return document.getElementById(id);
+  });
+
+  const ending = document.getElementById("ending");
+
+  const desktopNav = document.getElementById("chapter-nav");
+
+  const mobileNav = document.getElementById("mobile-nav");
+
+  const mobileToggle = document.getElementById("mobile-toggle");
+
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  const chapterLinks = document.querySelectorAll(
+    "[data-chapter]"
+  );
+
+
+  // Close the mobile menu
+
+  function closeMobileMenu() {
+
+    mobileNav.classList.remove("open");
+
+    mobileToggle.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    mobileToggle.textContent = "[+] GUIDES";
+
+  }
+
+
+  // Open / close mobile menu
+
+  mobileToggle.addEventListener("click", function () {
+
+    const isOpen = mobileNav.classList.toggle("open");
+
+    mobileToggle.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
+
+    mobileToggle.textContent = isOpen
+      ? "[-] GUIDES"
+      : "[+] GUIDES";
+
+  });
+
+
+  // Close menu after selecting a chapter
+
+  mobileMenu.querySelectorAll("a").forEach(function (link) {
+
+    link.addEventListener("click", function () {
+      closeMobileMenu();
+    });
+
+  });
+
+
+  // Close when clicking outside the mobile navigation
+
+  document.addEventListener("pointerdown", function (event) {
+
+    if (!mobileNav.contains(event.target)) {
+      closeMobileMenu();
+    }
+
+  });
+
+
+  // Escape closes mobile menu
+
+  document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+      closeMobileMenu();
+    }
+
+  });
+
+
+
+  // ============================================
+  // 3. TRACK THE CURRENT GUIDE WHILE SCROLLING
+  // ============================================
+
+  function updateChapterNavigation() {
+
+    // Use a reading position slightly below
+    // the top of the visible screen.
+    const readingPosition =
+      window.scrollY + window.innerHeight * 0.4;
+
+    const hasStarted =
+      readingPosition >= guides[0].offsetTop;
+
+    const hasEnded =
+      readingPosition >= ending.offsetTop;
+
+    // Show navigation only during Guides 1–4.
+    const shouldShow = hasStarted && !hasEnded;
+
+
+    desktopNav.classList.toggle(
+      "visible",
+      shouldShow
+    );
+
+    mobileNav.classList.toggle(
+      "visible",
+      shouldShow
+    );
+
+
+    if (!shouldShow) {
+      closeMobileMenu();
+    }
+
+
+    // Determine the active chapter
+    let currentGuide = null;
+
+    guides.forEach(function (guide) {
+
+      if (readingPosition >= guide.offsetTop) {
+        currentGuide = guide.id;
+      }
+
+    });
+
+
+    // Update both desktop and mobile links
+    chapterLinks.forEach(function (link) {
+
+      const isCurrent =
+        link.dataset.chapter === currentGuide;
+
+      link.classList.toggle(
+        "is-current",
+        isCurrent
+      );
+
+      if (isCurrent) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+
+
+      // Desktop ASCII > marker
+      const marker = link.querySelector(".marker");
+
+      if (marker) {
+        marker.textContent = isCurrent ? ">" : " ";
+      }
+
+    });
+
+  }
+
+
+
+  // Avoid running the scroll calculation
+  // more often than the browser needs.
+
+  let scrollScheduled = false;
+
+  function scheduleNavigationUpdate() {
+
+    if (scrollScheduled) return;
+
+    scrollScheduled = true;
+
+    requestAnimationFrame(function () {
+
+      updateChapterNavigation();
+
+      scrollScheduled = false;
+
+    });
+
+  }
+
+
+  window.addEventListener(
+    "scroll",
+    scheduleNavigationUpdate,
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "resize",
+    scheduleNavigationUpdate
+  );
+
+  window.addEventListener(
+    "hashchange",
+    scheduleNavigationUpdate
+  );
+
+  window.addEventListener(
+    "load",
+    scheduleNavigationUpdate
+  );
+
+
+  // Initial state
+  scheduleNavigationUpdate();
+
+});
+
+</script>
+
 </body>
-
-
 </html>
